@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple SGPA and CGPA calculator.">
+  <title>SGPA &amp; CGPA Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>SGPA &amp; CGPA Calculator</h1>
+      <p>Enter your grades and credits to calculate your result.</p>
+    </header>
+
+    <section class="card" aria-labelledby="sgpa-title">
+      <h2 id="sgpa-title">SGPA Calculator</h2>
+      <p class="help">Add each subject's credit and grade point.</p>
+      <div id="subjects" class="rows">
+        <div class="row">
+          <label>
+            Subject 1 credits
+            <input type="number" min="0.01" step="any" class="credit" placeholder="e.g. 3">
+          </label>
+          <label>
+            Grade point
+            <input type="number" min="0" max="10" step="any" class="grade" placeholder="e.g. 9">
+          </label>
+          <button type="button" class="remove-row" aria-label="Remove subject 1" title="Remove subject">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="button secondary" id="add-subject">+ Add subject</button>
+        <button type="button" class="button" id="calculate-sgpa">Calculate SGPA</button>
+      </div>
+      <p id="sgpa-result" class="result" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="cgpa-title">
+      <h2 id="cgpa-title">CGPA Calculator</h2>
+      <p class="help">Enter each semester's SGPA and total credits.</p>
+      <div id="semesters" class="rows">
+        <div class="row">
+          <label>
+            Semester 1 SGPA
+            <input type="number" min="0" max="10" step="any" class="sgpa" placeholder="e.g. 8.5">
+          </label>
+          <label>
+            Semester credits
+            <input type="number" min="0.01" step="any" class="semester-credit" placeholder="e.g. 22">
+          </label>
+          <button type="button" class="remove-row" aria-label="Remove semester 1" title="Remove semester">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="button secondary" id="add-semester">+ Add semester</button>
+        <button type="button" class="button" id="calculate-cgpa">Calculate CGPA</button>
+      </div>
+      <p id="cgpa-result" class="result" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      Developed by Subiya Fatima
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
